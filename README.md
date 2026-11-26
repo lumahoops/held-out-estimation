@@ -14,7 +14,7 @@ and HAPM for every season from 1997-98 to 2025-26 from the published Par ±. `py
 - **HAPM** (held-out adjusted plus-minus): Par ± shrunk toward a center set by playing time; one-year, two-season
   and time-decay versions.
 
-All values are points per 100 possessions. Defense is positive when good.
+All values are points per 100 possessions. 
 
 ## Run
 
