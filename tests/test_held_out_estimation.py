@@ -22,13 +22,6 @@ def test_rows_weights_are_possessions():
     assert abs(np.average(rows["y"], weights=rows["w"])) < 1  # net of the league average, before short rows are dropped
 
 
-@pytest.mark.parametrize(("k", "O", "D"), [(1, 3.722, 1.515), (2, 5.039, 1.808), (3, 5.894, 2.645), (4, 6.132, 2.175)])
-def test_rapm(k, O, D):
-    jokic = H.rapm(2024, k).loc[JOKIC]
-    assert jokic.O == pytest.approx(O, abs=5e-4)
-    assert jokic.D == pytest.approx(D, abs=5e-4)
-
-
 def test_kappa(season):
     assert season[1] == pytest.approx(13305.17, abs=0.01)
 

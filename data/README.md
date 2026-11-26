@@ -59,7 +59,7 @@ in the season and 25 or more on each side.
 
 ## Prior constants
 
-`prior_constants.json` holds the constants of the prior for the other nine (section 3 of `held_out_estimation.py`):
+`prior_constants.json` holds the constants of the prior for the other nine (section 2 of `held_out_estimation.py`):
 c0, c1, cmax, k, delta2, v and k2 for each season and side (`O`, `D`). Seasons are keyed by end year (`"2024"` is
 2023-24). `rows` and `fit_seasons` give the number of player-seasons and the seasons each fit used. Seasons without
 an entry use `"all"`.

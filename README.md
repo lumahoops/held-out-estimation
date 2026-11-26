@@ -56,7 +56,6 @@ Seasons are passed by end year (2024 for 2023-24).
 
 | Result | From | Time |
 |---|---|---|
-| 1- to 4-year RAPM, 2023-24 | `data/stints/` | Seconds |
 | Par ± and its standard error, every player of 2023-24 | `data/stints/` | About 3 minutes |
 | The worked example: Denver's 2023-24 starters with Jokić or Caldwell-Pope held out, and their actual and expected margins | `data/stints/` | Seconds |
 | HAPM (one-year, two-season, time decay), every player-season 1997-98 to 2025-26 | `data/par.csv` | About 25 seconds |
@@ -78,6 +77,8 @@ Terms:
 - Stint: a stretch of a game with the same ten players on the court.
 - Neutral player: a player rated 0, the baseline Par ± is measured against. The average player on the court is
   rated higher (+1.0 in 2023-24), because players who play more are rated higher.
+- RAPM (regularized adjusted plus-minus): every player's effect on the margin, estimated jointly by ridge regression
+  on stints.
 - PI RAPM (prior-informed RAPM): RAPM with each player's coefficient pulled toward a prior from his three previous
   seasons.
 - Center: the average Par ± of players with the same playing time in the other seasons; HAPM shrinks toward it.

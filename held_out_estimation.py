@@ -3,8 +3,8 @@
 #
 # A reference implementation of held-out estimation, Par ± and HAPM, as described in "Stabilization of NBA
 # Plus-Minus Metrics and the Introduction of Three Context-Adjusted Alternatives" (Awoyemi, LUMA Basketball Research,
-# 2026). Section numbers below refer to that paper. It rebuilds 1- to 4-year RAPM, Par ± and its standard error for
-# 2023-24 from the stints in `data/stints/`, and HAPM for every season 1997-98 to 2025-26 from `data/par.csv`.
+# 2026). Section numbers below refer to that paper. It rebuilds Par ± and its standard error for 2023-24 from the
+# stints in `data/stints/`, and HAPM for every season 1997-98 to 2025-26 from `data/par.csv`.
 #
 # All values are points per 100 possessions. Defense is positive when good.
 
@@ -26,10 +26,9 @@ MIN_SECONDS = 15
 MARGIN_CAP = 40
 LATE_START = 2160  # elapsed seconds when the fourth quarter starts
 
-# RAPM (Appendix D, Table "RAPM (1-year) settings")
+# Ridge regression (Appendix D, Table "RAPM (1-year) settings")
 LAM = 3000.0
 FREE = 1e-6  # precision on the context columns: effectively unpenalized
-RAPM_DECAY = 0.7  # k-year RAPM: weight per season back
 
 # PI RAPM prior (Appendix D, Table "PI RAPM settings")
 PRIOR_SEASONS = 3
@@ -112,38 +111,11 @@ def normal_equations(X, w, y):
 
 
 # %% [markdown]
-# ## 2. RAPM
+# ## 2. The prior for the other nine (PI RAPM, step one)
 #
-# Each player's effect on team point margin per 100 possessions, estimated jointly for all players by ridge
-# regression on the window's stints, with no prior. Ridge λ = 3,000 possessions on the player coefficients. The
-# k-year version fits seasons n-k+1 to n together, each season back weighted .7.
-
-
-# %%
-def ridge(G, r, lam):
-    penalty = np.full(len(r), lam)
-    penalty[-3:] = FREE
-    return sla.solve(G + np.diag(penalty), r, assume_a="pos")
-
-
-def rapm(year, k):
-    """O and D of every player in the window (DataFrame indexed by player id)."""
-    seasons = {back: load_rows(year - back) for back in range(k)}
-    players = players_in(*seasons.values())
-    G, r = 0.0, 0.0
-    for back, rows in seasons.items():
-        Gs, rs = normal_equations(design(rows, players), rows["w"], rows["y"])
-        G = G + RAPM_DECAY**back * Gs
-        r = r + RAPM_DECAY**back * rs
-    theta = ridge(G, r, LAM)
-    q = len(players)
-    return pd.DataFrame({"O": theta[:q], "D": theta[q : 2 * q]}, index=players)
-
-
-# %% [markdown]
-# ## 3. The prior for the other nine (PI RAPM, step one)
-#
-# PI RAPM (prior-informed RAPM) is RAPM with each player's coefficient pulled toward a prior from his three previous
+# RAPM is each player's effect on team point margin per 100 possessions, estimated jointly for all players by ridge
+# regression on stints (λ = 3,000 possessions on the player coefficients; the context columns unpenalized). PI RAPM
+# (prior-informed RAPM) is RAPM with each player's coefficient pulled toward a prior from his three previous
 # seasons. Step one sets that prior. Each player's rating comes from one ridge regression (λ = 3,000) on the stints of
 # the three previous seasons, with possessions weighted 1, .3 and .09 from the most recent season back. That rating is
 # multiplied by a factor that rises with his possessions in those seasons, from 0 for a player with none, and a
@@ -157,13 +129,19 @@ def rapm(year, k):
 #     SD²  = 0.8² · (δ² + v · k2 / (n + k2))
 #
 # The factor cmax · n / (n + k) can exceed 1: it is fitted to how well the three-season rating, which the ridge
-# regression shrinks toward 0, predicts his Par ± (section 5). The constants c0, c1, cmax, k, δ², v and k2 are
+# regression shrinks toward 0, predicts his Par ± (section 4). The constants c0, c1, cmax, k, δ², v and k2 are
 # fitted out of sample, separately for offense and defense: each season from 2013-14 to 2025-26 uses a fit on the
 # other twelve, and every other season uses the fit on all thirteen. They are stored in `data/prior_constants.json`;
 # the fitting code is not part of this repository.
 
 
 # %%
+def ridge(G, r, lam):
+    penalty = np.full(len(r), lam)
+    penalty[-3:] = FREE
+    return sla.solve(G + np.diag(penalty), r, assume_a="pos")
+
+
 def load_prior_constants(year):
     constants = json.loads((DATA / "prior_constants.json").read_text())
     return constants.get(str(year), constants["all"])
@@ -216,7 +194,7 @@ def prior_precision(n, c):
 
 
 # %% [markdown]
-# ## 4. The season fit (PI RAPM, step two)
+# ## 3. The season fit (PI RAPM, step two)
 #
 # A fit on the current season's stints pulls each of the nine toward the prior of step one. Each coefficient shrinks
 # toward its prior mean, not toward 0. The prior precisions are in units of 1 / (points per 100)², so the season's
@@ -279,7 +257,7 @@ def fit_kappa(S):
 
 
 # %% [markdown]
-# ## 5. Held-out estimation: Par ±
+# ## 4. Held-out estimation: Par ±
 #
 # Held-out estimation quantifies a player's impact as the difference between the margins his stints actually
 # produced and the margins expected from the other nine players in them (rated without his data) with a neutral
@@ -392,7 +370,7 @@ def teammates_rated(S, kappa, pid, teammates):
 
 
 # %% [markdown]
-# ## 6. HAPM
+# ## 5. HAPM
 #
 # HAPM (held-out adjusted plus-minus) is Par ± shrunk toward a prior value. HAPM pulls each measured player's value
 # toward a chosen prior, more strongly the greater its uncertainty, trading bias for decreased variance and increased
@@ -520,11 +498,11 @@ def hapm(table, year):
 
 
 # %% [markdown]
-# ## 7. Results
+# ## 6. Results
 #
-# Par ± for every 2023-24 player, then the paper's Denver numbers: 1- to 4-year RAPM, the tables "Denver's 2023-24
-# starters, rated with Jokić held out and with Caldwell-Pope held out" and "Par ± for Nikola Jokić and Kentavious
-# Caldwell-Pope" (Section 8.2), and "HAPM for Nikola Jokić and Kentavious Caldwell-Pope" (Section 8.3). The four
+# Par ± for every 2023-24 player, then the paper's Denver tables: "Denver's 2023-24 starters, rated with Jokić held
+# out and with Caldwell-Pope held out" and "Par ± for Nikola Jokić and Kentavious Caldwell-Pope" (Section 8.2), and
+# "HAPM for Nikola Jokić and Kentavious Caldwell-Pope" (Section 8.3). The four
 # starters' summed rating (+3.17 with Jokić held out) differs from the teammates' part of his expected margin (+1.34):
 # the second is averaged over all his stints, with whoever was on the floor.
 
@@ -543,10 +521,6 @@ if __name__ == "__main__":
     shown = ["poss_o", "par", "se", "one_year_hapm", "time_decay_hapm"]
     top = top[shown].rename(index=names).rename_axis(None)
     print("\nTop 10 by time-decay HAPM\n" + top.round(2).to_string())
-
-    pair_rapm = {f"{k}-year": rapm(2024, k).loc[[jokic, kcp]].sum(axis=1) for k in range(1, 5)}
-    pair_rapm = pd.DataFrame(pair_rapm).rename(index=names)
-    print("\nRAPM, offense + defense\n" + pair_rapm.round(2).to_string())
 
     for held_out, others in ((jokic, [kcp, gordon, porter, murray]), (kcp, [jokic, gordon, porter, murray])):
         rated = teammates_rated(S, kappa, held_out, others).rename(index=names)
