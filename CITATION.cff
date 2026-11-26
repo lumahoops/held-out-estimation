@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+type: software
+title: "held-out-estimation: a reference implementation of held-out estimation, Par ± and HAPM"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/lumahoops/held-out-estimation"
+authors:
+  - family-names: Awoyemi
+    given-names: Ayomide
+  - name: "LUMA Basketball Research"
+    website: "https://lumahoops.org"
+preferred-citation:
+  type: report
+  title: "Stabilization of NBA Plus-Minus Metrics and the Introduction of Three Context-Adjusted Alternatives"
+  authors:
+    - family-names: Awoyemi
+      given-names: Ayomide
+  institution:
+    name: "LUMA Basketball Research"
+  year: 2026
+  url: "https://lumahoops.org/research/stabilization-of-nba-plus-minus-metrics"
+keywords:
+  - NBA
+  - basketball
+  - plus-minus
+  - RAPM
+  - held-out estimation
+  - HAPM
