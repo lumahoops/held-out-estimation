@@ -4,9 +4,9 @@ A reference implementation of held-out estimation, Par ± and HAPM, as described
 Metrics and the Introduction of Three Context-Adjusted Alternatives](https://lumahoops.org/research/stabilization-of-nba-plus-minus-metrics)
 (Awoyemi, LUMA Basketball Research, 2026).
 
-One annotated file, `held_out_estimation.py`, follows the paper's sections. It builds Par ± for 2023-24 from stints,
+One annotated file, [`held_out_estimation.py`](held_out_estimation.py), follows the paper's sections. It builds Par ± for 2023-24 from stints,
 and HAPM for every season from 1997-98 to 2025-26 from the published Par ±. `pytest` checks both against the paper.
-`held_out_estimation.ipynb` is the same file as a notebook, with its results printed.
+[`held_out_estimation.ipynb`](held_out_estimation.ipynb) is the same file as a notebook, with its results printed.
 
 - **Held-out estimation**: a player's value is the margin of his stints minus the margin expected from the other nine
   players, rated without his stints, with a neutral player (rated 0) in his place.
@@ -35,10 +35,10 @@ python examples/par_one_player.py "Nikola Jokić"              # about 10 second
 python examples/hapm_one_player.py "Nikola Jokić" 2023-24     # a few seconds
 ```
 
-- `par_one_player.py`: Par ± for any 2023-24 player, built from his stints. It shows his four most-used teammates
+- [`par_one_player.py`](examples/par_one_player.py): Par ± for any 2023-24 player, built from his stints. It shows his four most-used teammates
   rated without his stints, his actual margin, the expected margin with a neutral player in his place, and the
   difference.
-- `hapm_one_player.py`: HAPM for any player and season from 1997-98 to 2025-26, step by step from his Par ±: the
+- [`hapm_one_player.py`](examples/hapm_one_player.py): HAPM for any player and season from 1997-98 to 2025-26, step by step from his Par ±: the
   center for his playing time, the weight, and the one-year, two-season and time-decay values.
 
 ## Use from Python
@@ -94,10 +94,10 @@ Terms:
 | `data/prior_constants.json` | The constants of the prior for the other nine, per season and side |
 | `data/players.csv` | NBA player id and name |
 
-Columns and rules for each file: `data/README.md`. To compute Par ± for another season, build its stints and the three
+Columns and rules for each file: [`data/README.md`](data/README.md). To compute Par ± for another season, build its stints and the three
 before it in that format and call `par_season(year)`, where `year` is the season's end year (2024 for 2023-24).
 
 ## License and credit
 
-Code: MIT (`LICENSE`). Data: CC BY 4.0 (`LICENSE-DATA`). © Court Share LLC. Credit: LUMA Basketball Research. Cite with
-`CITATION.cff`.
+Code: MIT ([`LICENSE`](LICENSE)). Data: CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)). © Court Share LLC. Credit: LUMA Basketball Research. Cite with
+[`CITATION.cff`](CITATION.cff).
