@@ -1,5 +1,12 @@
 # held-out-estimation
 
+[![tests](https://github.com/lumahoops/held-out-estimation/actions/workflows/tests.yml/badge.svg)](https://github.com/lumahoops/held-out-estimation/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
+[![Paper](https://img.shields.io/badge/paper-lumahoops.org-B5577A.svg)](https://lumahoops.org/research/stabilization-of-nba-plus-minus-metrics)
+[![HAPM site](https://img.shields.io/badge/HAPM-hapm.github.lumahoops.org-B5577A.svg)](https://hapm.github.lumahoops.org)
+
 A reference implementation of held-out estimation, Par ± and HAPM, as described in [Stabilization of NBA Plus-Minus
 Metrics and the Introduction of Three Context-Adjusted Alternatives](https://lumahoops.org/research/stabilization-of-nba-plus-minus-metrics)
 (Awoyemi, LUMA Basketball Research, 2026).
@@ -14,7 +21,7 @@ and HAPM for every season from 1997-98 to 2025-26 from the published Par ±. `py
 - **HAPM** (held-out adjusted plus-minus): Par ± shrunk toward a center set by playing time; one-year, two-season
   and time-decay versions.
 
-All values are points per 100 possessions. 
+All values are points per 100 possessions.
 
 ## Run
 
