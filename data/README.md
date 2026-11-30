@@ -43,6 +43,18 @@ Model rows: each stint gives two rows, one per offense.
 
 Missing games could not be parsed into stints that match the scoreboard.
 
+### Stints for other seasons
+
+This repository ships the four seasons that Par ± for 2023-24 needs. For another season, build its stints and the
+three seasons before it from the NBA play-by-play, in the columns and rules above, save them as
+`stints/<season>.csv.gz` (for example `stints/2018-19.csv.gz`), and call `par_season(year)` with the season's end year.
+
+- [pbpstats](https://github.com/dblackrun/pbpstats) parses NBA play-by-play into possessions and the players on the
+  court.
+- [nba_api](https://github.com/swar/nba_api) downloads the raw play-by-play and box scores from NBA.com.
+
+Check each game's stint points against its final score, as above, before fitting.
+
 ## Par ±
 
 `par.csv` has one row per player-season, 1997-98 to 2025-26, for every player with 125 or more offensive possessions
