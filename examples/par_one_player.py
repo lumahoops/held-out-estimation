@@ -14,6 +14,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # the main file sits one folder up
 import held_out_estimation as H
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")  # names such as Jokić on a Windows console
+
 YEAR = 2024  # 2023-24: the shipped stints cover it and the three seasons before it
 
 

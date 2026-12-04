@@ -21,6 +21,10 @@ and HAPM for every season from 1997-98 to 2025-26 from the published Par ±. `py
 - **HAPM** (held-out adjusted plus-minus): Par ± shrunk toward a center set by playing time; one-year, two-season
   and time-decay versions.
 
+This code is HAPM 1.0, the paper's version. The [HAPM site](https://hapm.github.lumahoops.org) uses HAPM 1.2: the same
+Par ±, shrunk with a Student t prior (5 degrees of freedom once a player has about a full season of possessions, closer
+to the normal prior with fewer), and a center fit on earlier seasons only.
+
 All values are points per 100 possessions.
 
 ## Run
@@ -33,7 +37,7 @@ python held_out_estimation.py     # about 3 minutes
 pytest                            # about 40 seconds
 ```
 
-Run both from the repository root. On Windows, set `PYTHONIOENCODING=utf-8` so player names print.
+Run both from the repository root.
 
 ## Examples
 

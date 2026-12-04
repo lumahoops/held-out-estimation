@@ -11,6 +11,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # the main file sits one folder up
 import held_out_estimation as H
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")  # names such as Jokić on a Windows console
+
 
 def plain(text):
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()

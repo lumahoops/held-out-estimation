@@ -11,6 +11,7 @@
 # %%
 import itertools
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -508,6 +509,8 @@ def hapm(table, year):
 
 # %%
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # names such as Jokić on a Windows console
     names = pd.read_csv(DATA / "players.csv", index_col="pid").name.rename_axis(None)
     jokic, kcp, gordon, porter, murray = 203999, 203484, 203932, 1629008, 1627750
 
