@@ -97,6 +97,30 @@ Terms:
 - τ²: the spread of true values among the season's players.
 - κ: the variance of one possession's margin, which scales the season fit.
 
+## Known-truth simulation
+
+[`simulation/known_truth.py`](simulation/known_truth.py) tests how much of each method's rating comes from a player's
+teammates. No real player's true value is known, so the script plants one: it keeps the real 2020-21 to 2023-24
+lineups, gives every player a true offense and defense value, simulates every stint's margin from those values plus
+noise the size of real game noise, runs each method blind on the simulated margins and compares each rating with the
+planted value.
+
+```
+python simulation/known_truth.py                       # 8 replicates, about 10 minutes on 4 cores
+python simulation/known_truth.py --reps 48 --workers 8
+```
+
+- Methods: Par ±, one-year HAPM, PI RAPM, and RAPM over 1, 2, 3 and 4 seasons, all for 2023-24. Two-season and
+  time-decay HAPM need seasons before 2020-21, so they are left out.
+- Teammate credit (b / a): each regular's rating (1,000+ possessions) is regressed on his own planted value (a) and
+  his teammates' planted average (b). b / a is how much a 1-point edge in his teammates moves his rating, against a
+  1-point edge in himself. 0 means teammates do not move it.
+- RMSE: distance from the planted value.
+
+Results go to `simulation/results/`. [`simulation/results/summary.md`](simulation/results/summary.md) is the 8-replicate
+run with the default seed. Each replicate draws new values and new noise, so results move by a few hundredths with
+more replicates.
+
 ## Data
 
 | File | Contents |
